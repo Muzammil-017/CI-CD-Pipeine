@@ -15,7 +15,7 @@ pipeline {
             steps {
                 sh '''
                     if [ ! -d "web-app/.git" ]; then
-                        git clone https://github.com/devShaik010/web-app.git
+                        git clone https://github.com/Muzammil-017/CI-CD-Pipeine.git
                     else
                         cd web-app
                         git pull
