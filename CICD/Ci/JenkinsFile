@@ -24,6 +24,12 @@ pipeline {
             }
         }
 
+        stage('Git Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
         stage('Docker Validation') {
             steps {
                 dir('web-app') {
