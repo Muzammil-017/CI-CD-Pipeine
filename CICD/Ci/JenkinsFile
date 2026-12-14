@@ -14,10 +14,10 @@ pipeline {
         stage('Clone Repository') {
             steps {
                 sh '''
-                    if [ ! -d "web-app/.git" ]; then
+                    if [ ! -d "CI-CD-Pipeine/.git" ]; then
                         git clone https://github.com/Muzammil-017/CI-CD-Pipeine.git
                     else
-                        cd web-app
+                        cd CI-CD-Pipeine
                         git pull
                     fi
                 '''
@@ -32,7 +32,7 @@ pipeline {
 
         stage('Docker Validation') {
             steps {
-                dir('web-app') {
+                dir('CI-CD-Pipeine') {
                     sh '''
                         pwd
                         ls -la
@@ -46,7 +46,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                dir('web-app') {
+                dir('CI-CD-Pipeine') {
                     sh '''
                         docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
                         docker images ${IMAGE_NAME}
