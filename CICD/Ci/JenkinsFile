@@ -47,6 +47,8 @@ pipeline {
     post {
         success {
             echo 'CI Pipeline completed successfully!'
+
+            build job: 'CD Pipeline', wait: false
         }
         failure {
             echo 'CI Pipeline failed!'
